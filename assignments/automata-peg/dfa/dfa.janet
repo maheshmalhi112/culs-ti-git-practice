@@ -5,25 +5,42 @@
 # functions below and read the four example automata by name.
 
 (defn accepts?
-  ```
-  True when `dfa` accepts the string `input`, false otherwise. A byte
-  outside the alphabet, or a missing transition, rejects: never an error.
-  ```
-  [dfa input]
-  (error "TODO: accepts?"))
+
+[dfa input]
+(var state (dfa :start))
+(var ok true)
+(each byte input
+  (when ok
+    (def next (get-in dfa [:delta state byte]))
+    (if (and (has-value? (dfa :alphabet) byte) next)
+      (set state next)
+      (set ok false))))
+(and ok (has-value? (dfa :accept) state)))
 
 (defn complete?
   "True when `dfa` has a transition for every state and every symbol of its alphabet."
   [dfa]
-  (error "TODO: complete?"))
+  (var result true)
+  (each state (dfa :states)
+    (each symbol (dfa :alphabet)
+      (when (nil? (get-in dfa [:delta state symbol]))
+        (set result false))))
+  result)
 
 (defn state-count
-  "The number of states of `dfa`."
-  [dfa]
-  (error "TODO: state-count"))
+"The number of states of `dfa`."
+[dfa]
+(length (dfa :states)))
+
 
 # Even number of `a`s, over {a, b}. Minimal and complete.
-(def even-as nil) # TODO
+(def even-as
+  {:states   [:even :odd]
+   :alphabet [97 98]                 # 97 = a, 98 = b
+   :start    :even
+   :accept   [:even]
+   :delta    {:even {97 :odd  98 :even}
+              :odd  {97 :even  98 :odd}}})
 
 # Binary numbers divisible by 3, over {0, 1}. Minimal and complete.
 (def div-by-3 nil) # TODO
