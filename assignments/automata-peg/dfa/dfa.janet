@@ -43,7 +43,14 @@
               :odd  {97 :even  98 :odd}}})
 
 # Binary numbers divisible by 3, over {0, 1}. Minimal and complete.
-(def div-by-3 nil) # TODO
+(def div-by-3
+  {:states   [:r0 :r1 :r2]
+   :alphabet [48 49]                 # 48 = '0', 49 = '1'
+   :start    :r0
+   :accept   [:r0]
+   :delta    {:r0 {48 :r0  49 :r1}
+              :r1 {48 :r2  49 :r0}
+              :r2 {48 :r1  49 :r2}}})
 
 # Words that end with `ab`, over {a, b}. Minimal and complete.
 (def ends-with-ab nil) # TODO
