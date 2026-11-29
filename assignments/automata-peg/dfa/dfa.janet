@@ -36,7 +36,7 @@
 # Even number of `a`s, over {a, b}. Minimal and complete.
 (def even-as
   {:states   [:even :odd]
-   :alphabet [97 98]                 # 97 = a, 98 = b
+   :alphabet [97 98]                 
    :start    :even
    :accept   [:even]
    :delta    {:even {97 :odd  98 :even}
@@ -45,7 +45,7 @@
 # Binary numbers divisible by 3, over {0, 1}. Minimal and complete.
 (def div-by-3
   {:states   [:r0 :r1 :r2]
-   :alphabet [48 49]                 # 48 = '0', 49 = '1'
+   :alphabet [48 49]                 
    :start    :r0
    :accept   [:r0]
    :delta    {:r0 {48 :r0  49 :r1}
@@ -55,7 +55,7 @@
 # Words that end with `ab`, over {a, b}. Minimal and complete.
 (def ends-with-ab
   {:states   [:none :a :ab]
-   :alphabet [97 98]                 # 97 = a, 98 = b
+   :alphabet [97 98]                 
    :start    :none
    :accept   [:ab]
    :delta    {:none {97 :a  98 :none}
@@ -63,4 +63,11 @@
               :ab   {97 :a  98 :none}}})
 
 # Exactly the word `ab`, over {a, b}, with no dead state, so incomplete.
-(def exactly-ab nil) # TODO
+(def exactly-ab
+  {:states   [:start :a :ab]
+   :alphabet [97 98]                 
+   :start    :start
+   :accept   [:ab]
+   :delta    {:start {97 :a}         
+              :a     {98 :ab}        
+              :ab    {}}})           
